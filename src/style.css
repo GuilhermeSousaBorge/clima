@@ -242,6 +242,24 @@ body {
   margin: 0;
 }
 
+/* Ícone dia/noite (Task 17) — herda a cor via currentColor do SVG. */
+.sidebar__day-night-icon {
+  display: inline-flex;
+  color: var(--color-text-muted-on-light);
+}
+
+.sidebar__day-night-icon[data-period='day'] {
+  color: #f5a623;
+}
+
+.sidebar__day-night-icon[data-period='night'] {
+  color: #5a6cb0;
+}
+
+.sidebar__day-night-icon svg {
+  display: block;
+}
+
 .sidebar__condition {
   margin: 0;
   font-weight: 600;
@@ -272,4 +290,25 @@ body {
 .metric__value {
   font-size: 1.25rem;
   font-weight: 600;
+}
+
+/* ===== Responsividade (§5.7, Task 16). =====
+   Desktop (> 768px): sidebar à esquerda, área principal à direita (regras acima).
+   Mobile (≤ 768px): sidebar empilha acima da área principal. O card mantém
+   max-width: 800px; o padding é reduzido para aproveitar a tela menor. */
+@media (max-width: 768px) {
+  .card {
+    padding: var(--space-3);
+  }
+
+  /* Empilha sidebar (acima) + área principal (abaixo). */
+  .card__state--result {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  /* Anula o flex-basis de 40% (eixo horizontal) ao empilhar na vertical. */
+  .card__sidebar {
+    flex: 0 0 auto;
+  }
 }
