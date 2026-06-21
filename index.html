@@ -6,7 +6,64 @@
     <title>Clima</title>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <!-- Área de busca: fora e acima do card principal (§5.1, §5.2). -->
+      <header class="search">
+        <form id="search-form" class="search__form" role="search">
+          <input
+            id="search-input"
+            class="search__input"
+            type="text"
+            name="city"
+            placeholder="Digite o nome da cidade"
+            autocomplete="off"
+            aria-label="Nome da cidade"
+          />
+          <button id="search-button" class="search__button" type="submit">
+            Buscar
+          </button>
+        </form>
+      </header>
+
+      <!-- Card principal: sidebar (esquerda) + área principal (direita) (§5.1). -->
+      <main class="card">
+        <!-- Sidebar: dados principais (§2.4). -->
+        <aside class="card__sidebar sidebar">
+          <p id="temperature" class="sidebar__temperature"></p>
+          <h1 id="location" class="sidebar__location"></h1>
+          <p id="date" class="sidebar__date"></p>
+          <p class="sidebar__day-night">
+            <span
+              id="day-night-icon"
+              class="sidebar__day-night-icon"
+              aria-hidden="true"
+            ></span>
+            <span id="day-night-text"></span>
+          </p>
+          <p id="condition" class="sidebar__condition"></p>
+        </aside>
+
+        <!-- Área principal: métricas secundárias (§2.4, §5.4). -->
+        <section class="card__main metrics">
+          <div class="metric">
+            <span class="metric__label">Umidade</span>
+            <span id="humidity" class="metric__value"></span>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Sensação térmica</span>
+            <span id="apparent-temperature" class="metric__value"></span>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Precipitação</span>
+            <span id="precipitation" class="metric__value"></span>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Vento</span>
+            <span id="wind" class="metric__value"></span>
+          </div>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
