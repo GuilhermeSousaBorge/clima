@@ -113,17 +113,93 @@ body {
   outline-offset: 2px;
 }
 
+/* Feedback de indisponibilidade durante o loading (§2.3, Task 13). */
+.search__input:disabled,
+.search__button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 /* ===== Card principal (§5.1, §5.2) — branco, arredondado, centralizado. ===== */
 
 .card {
   width: 100%;
   max-width: var(--card-max-width);
-  display: flex;
-  gap: var(--space-4);
   padding: var(--space-4);
   background-color: var(--color-surface);
   color: var(--color-text-on-light);
   border-radius: var(--radius-card);
+}
+
+/* ===== Estados da interface (§2.3) — apenas um visível por vez. =====
+   A visibilidade é controlada pelo atributo `data-state` no card. */
+
+.card__state {
+  display: none;
+}
+
+.card[data-state='empty'] .card__state--empty,
+.card[data-state='loading'] .card__state--loading,
+.card[data-state='result'] .card__state--result {
+  display: flex;
+}
+
+/* Empty e loading: conteúdo centralizado com presença vertical mínima. */
+.card__state--empty,
+.card__state--loading {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 220px;
+  text-align: center;
+}
+
+/* Result: sidebar + área principal lado a lado (§5.7 — desktop). */
+.card__state--result {
+  gap: var(--space-4);
+}
+
+/* ===== Empty state (§5.5). ===== */
+
+.empty__icon {
+  color: var(--color-text-muted-on-light);
+}
+
+.empty__message {
+  margin: 0;
+  max-width: 28ch;
+  font-size: 1.1rem;
+  color: var(--color-text-muted-on-light);
+}
+
+/* ===== Loading state (§5.6) — spinner sem dependências externas. ===== */
+
+.loading__spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--color-metric-surface);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loading__message {
+  margin: 0;
+  color: var(--color-text-muted-on-light);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Respeita usuários que reduzem animações. */
+@media (prefers-reduced-motion: reduce) {
+  .loading__spinner {
+    animation-duration: 1.6s;
+  }
 }
 
 /* Sidebar à esquerda + área principal à direita (§5.7 — desktop). */

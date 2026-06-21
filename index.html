@@ -25,43 +25,80 @@
         </form>
       </header>
 
-      <!-- Card principal: sidebar (esquerda) + área principal (direita) (§5.1). -->
-      <main class="card">
-        <!-- Sidebar: dados principais (§2.4). -->
-        <aside class="card__sidebar sidebar">
-          <p id="temperature" class="sidebar__temperature"></p>
-          <h1 id="location" class="sidebar__location"></h1>
-          <p id="date" class="sidebar__date"></p>
-          <p class="sidebar__day-night">
-            <span
-              id="day-night-icon"
-              class="sidebar__day-night-icon"
-              aria-hidden="true"
-            ></span>
-            <span id="day-night-text"></span>
-          </p>
-          <p id="condition" class="sidebar__condition"></p>
-        </aside>
-
-        <!-- Área principal: métricas secundárias (§2.4, §5.4). -->
-        <section class="card__main metrics">
-          <div class="metric">
-            <span class="metric__label">Umidade</span>
-            <span id="humidity" class="metric__value"></span>
-          </div>
-          <div class="metric">
-            <span class="metric__label">Sensação térmica</span>
-            <span id="apparent-temperature" class="metric__value"></span>
-          </div>
-          <div class="metric">
-            <span class="metric__label">Precipitação</span>
-            <span id="precipitation" class="metric__value"></span>
-          </div>
-          <div class="metric">
-            <span class="metric__label">Vento</span>
-            <span id="wind" class="metric__value"></span>
-          </div>
+      <!--
+        Card principal. O estado visível é controlado por `data-state`
+        (empty | loading | result) em main.ts (§2.3). Apenas um estado é
+        exibido por vez via CSS.
+      -->
+      <main class="card" id="card" data-state="empty">
+        <!-- Empty state (§2.3, §5.5). -->
+        <section class="card__state card__state--empty">
+          <svg
+            class="empty__icon"
+            viewBox="0 0 24 24"
+            width="48"
+            height="48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <line x1="16" y1="16" x2="21" y2="21" />
+          </svg>
+          <p class="empty__message">Pesquise uma cidade para ver o clima</p>
         </section>
+
+        <!-- Loading state (§2.3, §5.6). -->
+        <section class="card__state card__state--loading">
+          <span
+            class="loading__spinner"
+            role="status"
+            aria-label="Carregando dados do clima"
+          ></span>
+          <p class="loading__message">Carregando o clima…</p>
+        </section>
+
+        <!-- Result state: sidebar (esquerda) + área principal (direita) (§2.4). -->
+        <div class="card__state card__state--result">
+          <!-- Sidebar: dados principais (§2.4). -->
+          <aside class="card__sidebar sidebar">
+            <p id="temperature" class="sidebar__temperature"></p>
+            <h1 id="location" class="sidebar__location"></h1>
+            <p id="date" class="sidebar__date"></p>
+            <p class="sidebar__day-night">
+              <span
+                id="day-night-icon"
+                class="sidebar__day-night-icon"
+                aria-hidden="true"
+              ></span>
+              <span id="day-night-text"></span>
+            </p>
+            <p id="condition" class="sidebar__condition"></p>
+          </aside>
+
+          <!-- Área principal: métricas secundárias (§2.4, §5.4). -->
+          <section class="card__main metrics">
+            <div class="metric">
+              <span class="metric__label">Umidade</span>
+              <span id="humidity" class="metric__value"></span>
+            </div>
+            <div class="metric">
+              <span class="metric__label">Sensação térmica</span>
+              <span id="apparent-temperature" class="metric__value"></span>
+            </div>
+            <div class="metric">
+              <span class="metric__label">Precipitação</span>
+              <span id="precipitation" class="metric__value"></span>
+            </div>
+            <div class="metric">
+              <span class="metric__label">Vento</span>
+              <span id="wind" class="metric__value"></span>
+            </div>
+          </section>
+        </div>
       </main>
     </div>
     <script type="module" src="/src/main.ts"></script>
